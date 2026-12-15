@@ -1,0 +1,24 @@
+delta 
+
+clc; clear; close all;
+
+Fs = 1000;
+t = 0:1/Fs:1;
+x = sin(2*pi*5*t);
+d = 0.1;
+
+y = zeros(size(t));
+
+for i = 2:length(t)
+    if x(i) > y(i-1)
+        y(i) = y(i-1) + d;
+    else
+        y(i) = y(i-1) - d;
+    end
+end
+
+subplot(2,1,1);
+plot(t,x); title('Original Signal'); grid on;
+
+subplot(2,1,2);
+stairs(t,y); title('Delta Modulated Signal'); grid on;

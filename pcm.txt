@@ -1,0 +1,41 @@
+pcm 
+
+clc; clear; close all;
+
+n = 6;
+L = 2^n;
+
+% Analog Signal
+x = 0:2*pi/10:4*pi;
+s = 8*sin(x);
+
+% Sampling
+subplot(4,1,1);
+plot(s); title('Analog Signal');
+
+subplot(4,1,2);
+stem(s); title('Sampled Signal'); grid on;
+
+% Quantization
+vmax = 8; vmin = -8;
+del = (vmax-vmin)/L;
+ind = floor((s-vmin)/del);
+ind = max(0,min(ind,L-1));
+q = vmin + (ind+0.5)*del;
+
+subplot(4,1,3);
+stem(q); title('Quantized Signal'); grid on;
+
+% Encoding
+code = zeros(length(ind),n);
+for i = 1:length(ind)
+    for j = 1:n
+        code(i,j) = bitget(uint32(ind(i)),n-j+1);
+    end
+end
+
+coded = reshape(code.',1,[]);
+
+subplot(4,1,4);
+stairs(coded); title('Encoded PCM Signal'); grid on;
+xlabel('Bit Number');
